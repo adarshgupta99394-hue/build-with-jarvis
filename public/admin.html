@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title>
+<style>body{font:16px sans-serif;background:#000;color:#eef;padding:20px}div{border:1px solid #0b4dff;border-radius:10px;padding:12px;margin:10px 0}button,input,a{padding:8px 12px;margin:4px;color:#000;background:#12d8ff;border:0;border-radius:6px}</style>
+<h2>ऑर्डर</h2><input id="pw" type="password" placeholder="पासवर्ड"><button onclick="load()">ऑर्डर दिखाएँ</button><section id="list"></section>
+<script>
+const headers = () => ({"x-password": encodeURIComponent(pw.value)});
+async function load(){
+  const r = await fetch("/api/admin/orders", {headers: headers()}), d = await r.json();
+  if(!r.ok) return alert(d.error);
+  list.textContent = "";
+  d.orders.reverse().forEach(o => {
+    const box = document.createElement("div");
+    box.textContent = `${o.name} | ${o.phone} | UTR ${o.utr} | ${o.plan === "permanent" ? "Permanent ₹749" : "1 महीना ₹249"} | ${o.status} ${o.code || ""} `;
+    if(o.status === "pending") for(const [action, label] of [["approve","Approve"],["reject","Reject"]]){
+      const b = document.createElement("button"); b.textContent = label;
+      b.onclick = async () => {
+        if(!confirm(label + "?")) return;
+        const x = await fetch("/api/admin/action", {method:"POST", headers: headers(), body: JSON.stringify({id:o.id, action})});
+        if(!x.ok) alert((await x.json()).error);
+        load();
+      };
+      box.append(b);
+    }
+    if(o.status === "approved"){
+      const a = document.createElement("a"); a.textContent = "WhatsApp पर भेजें"; a.target = "_blank";
+      a.href = `https://wa.me/91${o.phone}?text=` + encodeURIComponent(`Jarvis APK: ${location.origin}/api/download?id=${o.id}\nआपका कोड: ${o.code}`);
+      box.append(a);
+    }
+    list.append(box);
+  });
+}
+</script>

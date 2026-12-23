@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build with Jarvis</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero glass">
+ <div><h1>Build with Jarvis</h1><p>Jarvis, आपका personal AI assistant। पेमेंट करें, APK डाउनलोड करें और अपने कोड से चालू करें।</p>
+ <a class="btn" href="#buy">Jarvis खरीदें</a></div>
+ <img src="logo.jpg" alt="Jarvis लोगो">
+</header>
+<section><h2>प्लान चुनें</h2>
+ <div class="plans">
+  <div class="plan glass" data-plan="month">1 महीना<b>₹249</b><p>APK और activation कोड</p><button class="btn" disabled>लोड हो रहा है</button></div>
+  <div class="plan glass" data-plan="permanent">Permanent<b>₹749</b><p>APK और permanent कोड</p><button class="btn" disabled>लोड हो रहा है</button></div>
+  <div class="plan glass">3 महीने<b>Sold out</b><button class="btn" disabled>उपलब्ध नहीं</button></div>
+ </div>
+</section>
+<section id="buy"><h2>पेमेंट करें</h2>
+ <div class="pay glass">
+  <div><img src="qr.png" alt="UPI QR कोड"><p>QR स्कैन करके <strong id="amount">₹249</strong> भेजें।<br>UPI ID: 8574266803@fam</p></div>
+  <div><p>पेमेंट के बाद UPI ऐप में दिखने वाला 12 अंकों का UTR नंबर यहाँ डालें। जाँच होते ही लिंक और कोड इसी पेज पर दिखेंगे।</p>
+   <select id="plan"><option value="month">1 महीना, ₹249</option><option value="permanent">Permanent, ₹749</option></select><input id="name" placeholder="आपका नाम"><input id="phone" inputmode="numeric" placeholder="मोबाइल नंबर (10 अंक)"><input id="utr" inputmode="numeric" placeholder="UTR नंबर (12 अंक)">
+   <button class="btn" id="send">पेमेंट जाँच के लिए भेजें</button>
+   <div id="result" role="status"></div></div>
+ </div>
+</section>
+<section><h2>डाउनलोड कैसे करें</h2>
+ <video controls preload="metadata" src="videos/tutorial.mp4"></video>
+</section>
+<footer>मदद के लिए <a href="https://wa.me/918009267416" target="_blank" rel="noopener">WhatsApp 8009267416</a></footer>
+<button class="btn" id="chatBtn">मदद चाहिए?</button>
+<div id="chat" class="glass" hidden><div id="log"><div>नमस्ते! क्या मदद चाहिए?</div></div>
+ <button class="chip">कोड काम नहीं कर रहा</button><button class="chip">डाउनलोड कैसे करें</button>
+ <input id="q" placeholder="सवाल लिखकर Enter दबाएँ"></div>
+<script src="script.js"></script>
+</body></html>
